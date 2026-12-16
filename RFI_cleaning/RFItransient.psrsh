@@ -1,0 +1,41 @@
+#!/usr/bin/env psrsh
+
+# Auth: Ryan Craft
+# Updated: 12th March 2025
+#
+# Description:
+# Ideally to be performed after RFIpersistent.sh
+# This script uses sumthresh to identify and remove RFI which is not persistent over the whole obs
+# this mainly means transient RFI phenomena (like the kitchen microwave reheating some beans for 5 minutes
+# before being switched off again)
+#
+# use: sh RFItransient.sh <archive name>
+#
+# Large data cubes may require downsampling in order to be fit in RAM at any given time. 
+# downsampling in the time (pulse phase) domain will not affect frequency channel removal.
+# once cleaning on downsampled archives is completed, you can use PSRCHIVE to print all the zap
+# operations required to recreate the cleaning and can be interpreted on high resolution single pulses
+# by RFI_singlePulse.py.
+
+# zap based on total intensity
+if ($npol > 1) state Stokes
+#	zap tfzap pols=0
+
+# set base reporting and iteration number
+zap tfzap report=1
+
+#zap based on median smoothed off pulse rms
+zap tfzap smooth=dblmed:time=100,freq=10
+zap tfzap mask=sumthresh
+zap tfzap exp=off:rms
+zap tfzap
+
+# extend zap cuts where necessary
+zap extend fcutoff=0.70  # if 80% of channels are bad, zap subint
+zap extend tcutoff=0.70  # if 80% of subints are bad, zap channel
+zap extend report=1
+zap extend
+
+
+#unload file with new extension indicating removal of transient RFI
+unload ext=transzapped

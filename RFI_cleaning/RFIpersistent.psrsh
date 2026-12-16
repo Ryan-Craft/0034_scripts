@@ -1,0 +1,81 @@
+#!/usr/bin/env psrsh
+
+# Auth: Ryan Craft
+# Updated: 12th March 2025
+#
+# Description:
+# Based on manual inspection of a given band we extract the necessary channels of the observations
+# which were contaminated from the entire observation (hence persistent).
+# we then use the psrshell and zap to clean those channels from observation
+#
+# use sh RFIpersistent.sh <archive name>
+#
+# Large data cubes may require downsampling in order to be fit in RAM at any given time. 
+# downsampling in the time (pulse phase) domain will not affect frequency channel removal.
+# once cleaning on downsampled archives is completed, you can use PSRCHIVE to print all the zap
+# operations required to recreate the cleaning and can be interpreted on high resolution single pulses
+# by RFI_singlePulse.py.
+
+
+# set base reporting and iteration number
+verbose
+
+zap tfzap report=1
+
+# zap corrupted channels
+zap chan 686-687
+zap chan 1734-1740
+zap chan 1717-1727
+zap chan 1713
+zap chan 1704-1711
+zap chan 1688-1700
+zap chan 1682
+zap chan 1672-1683
+zap chan 1653-1666
+zap chan 1637-1648
+zap chan 1618-1626
+zap chan 1602-1612
+zap chan 1587-1595
+zap chan 1553-1559
+zap chan 1570-1577
+zap chan 1548
+zap chan 1528-1531
+zap chan 1473-1476
+zap chan 1543-1557
+zap chan 1572-1699
+zap chan 1231-1433
+zap chan 1385-1433
+zap chan 335-339
+zap chan 305-317
+zap chan 1231-1278
+zap chan 1138-1143
+zap chan 1955-1957
+zap chan 1545-1554
+zap chan 1530-1537
+zap chan 313-316
+zap chan 1946-1947
+zap chan 1150-1158
+zap chan 876-885
+zap chan 165-172
+zap chan 1019
+zap chan 1861-1862
+zap chan 1127
+zap chan 1126-1127
+zap chan 1120-1122
+zap chan 1115-1116
+zap chan 1134-1135
+zap chan 1131-1132
+zap chan 1736-1742
+zap chan 1719-1724
+zap chan 1706-1708
+zap chan 1690-1694
+zap chan 992-994
+zap chan 1018
+zap chan 1007-1011
+
+#remove band edges
+zap edge 0.03
+zap edge
+
+unload ext=chanzapped
+
