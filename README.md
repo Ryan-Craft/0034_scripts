@@ -1,6 +1,6 @@
-## 0034_scripts
+# 0034_scripts
 
-#RFI_cleaning
+## RFI_cleaning
 
 Please note that many of these scripts have hard coded filenames because they are being used on a local machine.
 
@@ -18,7 +18,7 @@ dedisperseandsubband.sh:
 a bash script that uses psrchive terminal commands to downscale a single pulse archive to 128 phase bins
 and makes sure things are RM corrected etc...
 
-# plots and analysis
+## plots and analysis
 
 ~plotting and analysis:
 
