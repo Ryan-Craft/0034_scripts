@@ -41,8 +41,8 @@ PA_profiles_panels.py:
 plots average polarisation profiles and polarisation angle for 4 frequencies in a set of panels.
 
 pa_uncertainties.py:
-code which was used borrowed from GLEAM-X dynspec tools, a private repository. it calculated PPA
-uncertainties based on statistics of the stokes parameters.
+code which was used borrowed from GLEAM-X dynspec tools, a private repository with code provided by Sammy McSweeney. it calculated PPA
+uncertainties based on statistics of the stokes parameters. 
 
 ~PA_correction
 
